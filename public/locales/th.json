@@ -6261,10 +6261,10 @@
             "logDeleted": "ลบบันทึกประจำวันแล้ว"
         },
         "duration": {
-            "hm": "{{hours}} h {{minutes}} min",
-            "h": "{{hours}} h",
-            "m": "{{minutes}} min",
-            "unitH": "h"
+            "hm": "{{hours}} ชม. {{minutes}} นาที",
+            "h": "{{hours}} ชม.",
+            "m": "{{minutes}} นาที",
+            "unitH": "ชม."
         },
         "careBanner": "คุณกำลังบันทึกข้อมูลให้ {{name}}",
         "whoSees": "ใครสามารถเห็นข้อมูลนี้ได้บ้าง?",
