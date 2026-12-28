@@ -7111,13 +7111,13 @@
         "schedulePlan": "ตารางเวลา"
     },
     "iconPicker": {
-        "title": "Choose icon",
-        "searchLabel": "Search icons",
-        "searchPlaceholder": "Search in English, e.g. film",
-        "resultsLabel": "Icons",
-        "noResults": "No icon found.",
-        "clear": "No icon",
-        "unavailable": "Icons are unavailable right now."
+        "title": "เลือกไอคอน",
+        "searchLabel": "ค้นหาไอคอน",
+        "searchPlaceholder": "ค้นหาเป็นภาษาอังกฤษ เช่น film",
+        "resultsLabel": "ไอคอน",
+        "noResults": "ไม่พบไอคอน",
+        "clear": "ไม่มีไอคอน",
+        "unavailable": "ไม่สามารถใช้งานไอคอนได้ในขณะนี้"
     },
     "schedule": {
         "title": "Schedule",
