@@ -7408,11 +7408,11 @@
         "byAdmin": "โดยผู้ดูแลระบบ"
     },
     "quickAdd": {
-        "eventHint": "Tip: e.g. \"Dentist Tuesday at four\" pre-fills date and time.",
-        "taskHint": "Tip: e.g. \"Pay taxes tomorrow at 9\" pre-fills due date and time.",
-        "unsupportedHint": "Plain title field - automatic date and time parsing is currently available in German and English.",
-        "apply": "Apply",
-        "applied": "Fields filled - review before saving.",
-        "shoppingPrefilled": "Filled: {{qty}} · {{name}} - press Add to save."
+        "eventHint": "เคล็ดลับ: เช่น \"Dentist Tuesday at four\" จะกรอกวันที่และเวลาให้อัตโนมัติ",
+        "taskHint": "เคล็ดลับ: เช่น \"Pay taxes tomorrow at 9\" จะกรอกวันและเวลาครบกำหนดให้อัตโนมัติ",
+        "unsupportedHint": "ช่องชื่อเรื่องแบบปกติ - การแปลงวันที่และเวลาอัตโนมัติรองรับเฉพาะภาษาเยอรมันและภาษาอังกฤษในขณะนี้",
+        "apply": "นำไปใช้",
+        "applied": "กรอกข้อมูลในช่องแล้ว - ตรวจสอบก่อนบันทึก",
+        "shoppingPrefilled": "กรอกแล้ว: {{qty}} · {{name}} - กดเพิ่มเพื่อบันทึก"
     }
 }
