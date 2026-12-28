@@ -7354,11 +7354,11 @@
         "standard": "สีเริ่มต้น"
     },
     "browserTooOld": {
-        "pageTitle": "Browser too old",
-        "title": "This browser is too old for Yuvomi",
-        "body": "Yuvomi needs a few features this browser does not have yet. Your data is not affected.",
-        "versions": "Yuvomi runs on Chrome and Edge {{chrome}}, Firefox {{firefox}} and Safari {{safari}} or newer, and on iPhone and iPad from iOS {{ios}}.",
-        "action": "Update the browser or the device, then try again. If that is not possible, open Yuvomi in another browser."
+        "pageTitle": "เบราว์เซอร์เก่าเกินไป",
+        "title": "เบราว์เซอร์นี้เก่าเกินไปสำหรับ Yuvomi",
+        "body": "Yuvomi ต้องการฟีเจอร์บางอย่างที่เบราว์เซอร์นี้ยังไม่มี ข้อมูลของคุณไม่ได้รับผลกระทบ",
+        "versions": "Yuvomi รองรับ Chrome และ Edge {{chrome}}, Firefox {{firefox}} และ Safari {{safari}} หรือใหม่กว่า รวมถึง iPhone และ iPad ตั้งแต่ iOS {{ios}}",
+        "action": "อัปเดตเบราว์เซอร์หรืออุปกรณ์แล้วลองใหม่อีกครั้ง หากไม่สามารถทำได้ ให้เปิด Yuvomi ในเบราว์เซอร์อื่น"
     },
     "passkeys": {
         "title": "Passkeys",
