@@ -5082,14 +5082,14 @@
         "allReleases": "เวอร์ชันทั้งหมดบน GitHub"
     },
     "forgotPassword": {
-        "title": "Reset password",
-        "intro": "Enter your username or email address. We'll send you a reset link.",
-        "identifierLabel": "Username or email",
-        "submit": "Send link",
-        "sent": "If a matching account exists, a reset link has been sent.",
-        "backToLogin": "Back to login",
-        "unavailable": "This household does not offer password reset. Please contact your household's administrator.",
-        "identifierRequired": "Enter your username or email address."
+        "title": "รีเซ็ตรหัสผ่าน",
+        "intro": "กรอกชื่อผู้ใช้หรืออีเมลของคุณ เราจะส่งลิงก์รีเซ็ตรหัสผ่านไปให้",
+        "identifierLabel": "ชื่อผู้ใช้หรืออีเมล",
+        "submit": "ส่งลิงก์",
+        "sent": "หากมีบัญชีที่ตรงกัน ระบบได้ส่งลิงก์รีเซ็ตรหัสผ่านไปแล้ว",
+        "backToLogin": "กลับไปยังหน้าเข้าสู่ระบบ",
+        "unavailable": "ครัวเรือนนี้ไม่ได้เปิดใช้งานการรีเซ็ตรหัสผ่าน กรุณาติดต่อผู้ดูแลระบบของครัวเรือน",
+        "identifierRequired": "กรุณากรอกชื่อผู้ใช้หรืออีเมลของคุณ"
     },
     "resetPassword": {
         "title": "Set a new password",
