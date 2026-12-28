@@ -2499,7 +2499,7 @@
         "recipeProviderTypeLabel": "ผู้ให้บริการ",
         "recipeProviderNameLabel": "ชื่อ",
         "recipeProviderUrlLabel": "URL เซิร์ฟเวอร์",
-        "recipeProviderUrlHint": "ที่อยู่ที่เซิร์ฟเวอร์ใช้ในการซิงค์ - อาจเป็น URL ภายใน Docker หรือ LAN ก็ได้"
+        "recipeProviderUrlHint": "ที่อยู่ที่เซิร์ฟเวอร์ใช้ในการซิงค์ - อาจเป็น URL ภายใน Docker หรือ LAN ก็ได้",
         "recipeProviderExternalUrlLabel": "URL ลิงก์สาธารณะ (ไม่บังคับ)",
         "recipeProviderExternalUrlHint": "ใช้สำหรับลิงก์ \"เปิดใน {{provider}}\" ที่แสดงให้คุณ เว้นว่างไว้เพื่อใช้ URL เซิร์ฟเวอร์ด้านบน - แต่หาก URL ด้านบนเป็นแบบภายใน Docker หรือไม่สาธารณะ ลิงก์จะเปิดไม่ได้ ดังนั้นควรตั้งค่า URL ที่เข้าถึงได้ที่นี่",
         "recipeProviderEditLink": "แก้ไข URL ลิงก์",
@@ -2996,7 +2996,7 @@
         "weatherSaved": "บันทึกวิดเจ็ตสภาพอากาศแล้ว",
         "weatherRemove": "ปิดใช้งาน Open-Meteo",
         "weatherRemoved": "ปิดใช้งาน Open-Meteo แล้ว",
-        "weatherRemovedEnv": "ลบตำแหน่งที่บันทึกไว้แล้ว ระบบจะกลับไปใช้ตำแหน่งจากการตั้งค่าเซิร์ฟเวอร์"
+        "weatherRemovedEnv": "ลบตำแหน่งที่บันทึกไว้แล้ว ระบบจะกลับไปใช้ตำแหน่งจากการตั้งค่าเซิร์ฟเวอร์",
         "weatherActiveProvider": "ผู้ให้บริการที่ใช้งานอยู่",
         "weatherProviderOpenMeteo": "Open-Meteo",
         "weatherProviderOpenMeteoEnv": "Open-Meteo (จากการตั้งค่าเซิร์ฟเวอร์)",
@@ -3440,7 +3440,7 @@
         "documentStorageWebdavTitle": "WebDAV",
         "documentStorageDestination": "ปลายทางการอัปโหลด",
         "documentStorageDestinationHint": "การเชื่อมต่อผู้ให้บริการไม่ได้เป็นการเลือกใช้งานทันที ตัวเลือกนี้จะมีผลกับการอัปโหลดในอนาคต",
-        "documentStorageSelected": "ปลายทางที่เลือก"
+        "documentStorageSelected": "ปลายทางที่เลือก",
         "documentStorageEffective": "ปลายทางที่มีผลจริง",
         "documentStorageOverride": "โฟลเดอร์ในเครื่องที่จัดการโดยตัวแปรสภาพแวดล้อมจะมีผลเหนือกว่าปลายทางที่เลือก",
         "documentStorageGoogleDriveTitle": "Google Drive",
