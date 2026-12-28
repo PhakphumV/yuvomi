@@ -4188,23 +4188,23 @@
         "stockBadgeOutOfStock": "Out of stock"
     },
     "search": {
-        "scheduleTimetable": "School timetable",
-        "emptyHint": "Type to jump to an area or create something. From 2 characters you also find your entries, even by parts of words.",
-        "title": "Search",
-        "open": "Open search",
-        "placeholder": "Search",
-        "noResults": "No results found.",
-        "error": "Search is currently unavailable.",
-        "scopesLabel": "Jump to",
-        "loading": "Searching…",
-        "resultCountOne": "{{count}} result",
-        "resultCountMany": "{{count}} results",
-        "goTo": "Go to",
-        "newSection": "Create new",
-        "recentLabel": "Recently visited",
-        "createTaskNamed": "Create “{{title}}” as a task",
-        "hintMove": "Select",
-        "hintOpen": "Open"
+        "scheduleTimetable": "ตารางเวลา",
+        "emptyHint": "พิมพ์เพื่อข้ามไปยังส่วนต่างๆ หรือสร้างรายการใหม่ ตั้งแต่ 2 ตัวอักษรขึ้นไปสามารถค้นหารายการของคุณได้แม้พิมพ์เพียงบางส่วนของคำ",
+        "title": "ค้นหา",
+        "open": "เปิดการค้นหา",
+        "placeholder": "ค้นหา",
+        "noResults": "ไม่พบผลลัพธ์",
+        "error": "ไม่สามารถใช้งานการค้นหาได้ในขณะนี้",
+        "scopesLabel": "ข้ามไปยัง",
+        "loading": "กำลังค้นหา…",
+        "resultCountOne": "{{count}} ผลลัพธ์",
+        "resultCountMany": "{{count}} ผลลัพธ์",
+        "goTo": "ไปที่",
+        "newSection": "สร้างใหม่",
+        "recentLabel": "เข้าชมล่าสุด",
+        "createTaskNamed": "สร้าง “{{title}}” เป็นงาน",
+        "hintMove": "เลือก",
+        "hintOpen": "เปิด"
     },
     "onboarding": {
         "step1Title": "ยินดีต้อนรับสู่ {{name}}",
@@ -4832,8 +4832,8 @@
         "markPaidShort": "Mark paid"
     },
     "userMultiSelect": {
-        "moreUsers": "more",
-        "nobody": "No one"
+        "moreUsers": "เพิ่มเติม",
+        "nobody": "ไม่มีใคร"
     },
     "splitExpenses": {
         "title": "Shared expenses",
