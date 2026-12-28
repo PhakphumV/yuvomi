@@ -6732,13 +6732,13 @@
         "bonusPoints": "Points"
     },
     "datepicker": {
-        "openCalendar": "Open calendar",
-        "openTimePicker": "Open time picker",
-        "previousMonth": "Previous month",
-        "nextMonth": "Next month",
-        "today": "Today",
-        "clear": "Clear",
-        "typeIn": "Type"
+        "openCalendar": "เปิดปฏิทิน",
+        "openTimePicker": "เปิดตัวเลือกเวลา",
+        "previousMonth": "เดือนก่อนหน้า",
+        "nextMonth": "เดือนถัดไป",
+        "today": "วันนี้",
+        "clear": "ล้าง",
+        "typeIn": "พิมพ์"
     },
     "pantry": {
         "badgeExpiredDays_one": "Expired {{count}} day ago",
