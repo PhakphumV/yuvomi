@@ -5050,14 +5050,14 @@
         "99": "Severe thunderstorm"
     },
     "help": {
-        "title": "Help",
-        "mobileNavigate": "Use the bar at the bottom and “More” to navigate.",
-        "mobileCreate": "Create new items with the + button at the bottom right.",
-        "mobileSearch": "Open search with the magnifier on the overview or via “More”.",
-        "mobileSettings": "Find settings under “More”.",
-        "guideLink": "User guide",
-        "guideHint": "Maintained by the community. Opens in a new tab.",
-        "replayTour": "Take the tour"
+        "title": "ช่วยเหลือ",
+        "mobileNavigate": "ใช้แถบด้านล่างและ “เพิ่มเติม” เพื่อนำทาง",
+        "mobileCreate": "สร้างรายการใหม่ด้วยปุ่ม + ที่มุมขวาล่าง",
+        "mobileSearch": "เปิดการค้นหาด้วยไอคอนแว่นขยายบนหน้าภาพรวม หรือผ่าน “เพิ่มเติม”",
+        "mobileSettings": "การตั้งค่าอยู่ที่เมนู “เพิ่มเติม”",
+        "guideLink": "คู่มือผู้ใช้",
+        "guideHint": "ดูแลโดยชุมชนผู้ใช้ เปิดในแท็บใหม่",
+        "replayTour": "ดูคำแนะนำการใช้งานอีกครั้ง"
     },
     "changelog": {
         "title": "Changelog",
