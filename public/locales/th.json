@@ -126,15 +126,15 @@
         "everyNYears_one": "ทุก {{count}} ปี"
     },
     "kitchen": {
-        "noShoppingLists": "There is no shopping list yet.",
-        "createShoppingList": "Create new list",
-        "transferUndone": "Removed from the shopping list.",
-        "transferAmountsUndone": "Amounts on the shopping list set back.",
-        "transferUpdated": "Already on the list, amount increased: {{number}}.",
-        "transferSkipped": "{{count}} were already on it.",
-        "transferSkipped_one": "{{count}} was already on it.",
-        "transferAllPresent": "All ingredients are already on the list.",
-        "errorTransferTooLarge": "That is too many ingredients at once. At most {{limit}} can be transferred, and undone, together."
+        "noShoppingLists": "ยังไม่มีรายการซื้อของ",
+        "createShoppingList": "สร้างรายการใหม่",
+        "transferUndone": "นำออกจากรายการซื้อของแล้ว",
+        "transferAmountsUndone": "คืนค่าจำนวนในรายการซื้อของแล้ว",
+        "transferUpdated": "มีอยู่ในรายการแล้ว เพิ่มจำนวน: {{number}}",
+        "transferSkipped": "{{count}} รายการมีอยู่แล้ว",
+        "transferSkipped_one": "{{count}} รายการมีอยู่แล้ว",
+        "transferAllPresent": "วัตถุดิบทั้งหมดอยู่ในรายการซื้อของแล้ว",
+        "errorTransferTooLarge": "มีวัตถุดิบมากเกินไปในครั้งเดียว สามารถย้ายและเลิกทำพร้อมกันได้สูงสุด {{limit}} รายการ"
     },
     "nav": {
         "dashboard": "Overview",
