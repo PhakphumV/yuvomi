@@ -4221,12 +4221,12 @@
         "stepProgress": "ขั้นตอนที่ {{current}} จาก {{total}}"
     },
     "offline": {
-        "banner": "Offline - reconnecting…",
-        "staleData": "Offline - as of: {{time}}",
-        "pageTitle": "You are offline",
-        "pageDescription": "This page needs a connection. As soon as your device is back online, it loads by itself.",
-        "snapshot": "No connection to the server - saved data, read-only",
-        "unreachableBody": "Yuvomi cannot be reached right now. Check that your device is online and the server is running, then try again."
+        "banner": "ออฟไลน์ - กำลังเชื่อมต่อใหม่…",
+        "staleData": "ออฟไลน์ - ข้อมูล ณ เวลา: {{time}}",
+        "pageTitle": "คุณกำลังออฟไลน์",
+        "pageDescription": "หน้านี้จำเป็นต้องเชื่อมต่ออินเทอร์เน็ต เมื่ออุปกรณ์ของคุณกลับมาออนไลน์ หน้าเว็บจะโหลดโดยอัตโนมัติ",
+        "snapshot": "ไม่มีการเชื่อมต่อกับเซิร์ฟเวอร์ - ข้อมูลที่บันทึกไว้ (อ่านอย่างเดียว)",
+        "unreachableBody": "ไม่สามารถเชื่อมต่อกับ Yuvomi ได้ในขณะนี้ กรุณาตรวจสอบว่าอุปกรณ์ของคุณออนไลน์และเซิร์ฟเวอร์ทำงานอยู่ แล้วลองใหม่อีกครั้ง"
     },
     "shortcuts": {
         "search": "Open search",
