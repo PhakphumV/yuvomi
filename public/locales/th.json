@@ -7322,36 +7322,36 @@
         "codeLength": "รหัสจับคู่มี 10 ตัวอักษร กรุณาตรวจสอบว่ากรอกขาดหรือเกินหรือไม่"
     },
     "firstSteps": {
-        "title": "First steps",
-        "family": "Invite your household",
-        "modules": "Choose your modules",
-        "region": "Check region and time zone",
-        "dismiss": "Hide first steps",
-        "stepDone": "done"
+        "title": "เริ่มต้นใช้งาน",
+        "family": "เชิญสมาชิกในครัวเรือนของคุณ",
+        "modules": "เลือกโมดูลของคุณ",
+        "region": "ตรวจสอบภูมิภาคและเขตเวลา",
+        "dismiss": "ซ่อนขั้นตอนเริ่มต้น",
+        "stepDone": "เสร็จสิ้น"
     },
     "settingsSynonyms": {
-        "theme": "dark mode, night mode, light, color scheme, appearance",
-        "timezone": "time, time difference, UTC, daylight saving",
-        "timeFormat": "12-hour, 24-hour, AM, PM, clock",
-        "password": "passcode, login, sign-in, credentials",
-        "install": "app, home screen, dock, desktop app",
-        "push": "alerts, notifications, reminders, bell",
-        "wallMode": "kiosk, tablet, wall display, full screen"
+        "theme": "โหมดมืด, โหมดกลางคืน, โหมดสว่าง, ชุดสี, รูปลักษณ์, dark mode, theme",
+        "timezone": "เวลา, ความต่างของเวลา, UTC, เขตเวลา, timezone",
+        "timeFormat": "12 ชั่วโมง, 24 ชั่วโมง, AM, PM, นาฬิกา, รูปแบบเวลา",
+        "password": "รหัสผ่าน, เข้าสู่ระบบ, ล็อกอิน, ข้อมูลเข้าสู่ระบบ, password",
+        "install": "แอป, หน้าจอหลัก, ด็อก, แอปเดสก์ท็อป, ติดตั้ง, install",
+        "push": "การแจ้งเตือน, เตือนความจำ, กระดิ่ง, push, notifications",
+        "wallMode": "คีออสก์, แท็บเล็ต, หน้าจอติดผนัง, เต็มหน้าจอ, kiosk, wall mode"
     },
     "colorPicker": {
-        "gray": "Gray",
-        "blue": "Blue",
-        "green": "Green",
-        "ocher": "Ochre",
-        "emerald": "Emerald",
-        "fuchsia": "Fuchsia",
-        "red": "Red",
-        "cyan": "Cyan",
-        "orange": "Orange",
-        "pink": "Pink",
-        "custom": "Custom color",
-        "chooseCustom": "Choose a custom color",
-        "standard": "Default color"
+        "gray": "เทา",
+        "blue": "น้ำเงิน",
+        "green": "เขียว",
+        "ocher": "เหลืองดิน",
+        "emerald": "เขียวมรกต",
+        "fuchsia": "ชมพูบานเย็น",
+        "red": "แดง",
+        "cyan": "ฟ้าอมเขียว",
+        "orange": "ส้ม",
+        "pink": "ชมพู",
+        "custom": "สีที่กำหนดเอง",
+        "chooseCustom": "เลือกสีที่กำหนดเอง",
+        "standard": "สีเริ่มต้น"
     },
     "browserTooOld": {
         "pageTitle": "Browser too old",
