@@ -4291,15 +4291,15 @@
         "iconChoose": "เลือกไอคอนหรือรูปภาพ"
     },
     "emptyHint": {
-        "tasks": "Tap + to create your first task. Swipe a card left to check off, right to view.",
-        "calendar": "Connect Google Calendar under Settings → Calendar for automatic sync.",
-        "shopping": "After the shop, ticked items can be moved into the pantry.",
-        "notes": "Tap + for a new note. Notes are full-text searchable.",
-        "contacts": "Add important contacts - doctor, school, emergency - for quick access.",
-        "meals": "Once the plan is set, it fills your shopping list in one step.",
-        "birthdays": "Add birthdays - you will receive a reminder in time.",
-        "recipes": "A recipe goes straight into the meal plan or onto the shopping list.",
-        "pantry": "Tip: items you check off while shopping can be moved straight into the pantry."
+        "tasks": "แตะ + เพื่อสร้างงานแรกของคุณ ปัดการ์ดไปทางซ้ายเพื่อทำเครื่องหมายว่าเสร็จ หรือปัดขวาเพื่อดูรายละเอียด",
+        "calendar": "เชื่อมต่อ Google Calendar ที่ การตั้งค่า → ปฏิทิน เพื่อซิงค์อัตโนมัติ",
+        "shopping": "หลังจากซื้อของเสร็จ สามารถย้ายรายการที่ติ๊กไว้เข้าคลังอาหารได้",
+        "notes": "แตะ + เพื่อสร้างโน้ตใหม่ โน้ตสามารถค้นหาข้อความทั้งหมดได้",
+        "contacts": "เพิ่มรายชื่อติดต่อสำคัญ เช่น แพทย์ โรงเรียน เบอร์ฉุกเฉิน เพื่อเข้าถึงได้รวดเร็ว",
+        "meals": "เมื่อวางแผนมื้ออาหารเสร็จแล้ว สามารถเติมลงรายการซื้อของได้ในขั้นตอนเดียว",
+        "birthdays": "เพิ่มวันเกิด - คุณจะได้รับการแจ้งเตือนล่วงหน้า",
+        "recipes": "สูตรอาหารสามารถนำไปใส่ในแผนมื้ออาหารหรือรายการซื้อของได้โดยตรง",
+        "pantry": "เคล็ดลับ: รายการที่คุณติ๊กขณะซื้อของสามารถย้ายเข้าคลังอาหารได้ทันที"
     },
     "documents": {
         "paperless": {
