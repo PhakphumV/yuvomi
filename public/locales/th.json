@@ -4207,18 +4207,18 @@
         "hintOpen": "Open"
     },
     "onboarding": {
-        "step1Title": "Welcome to {{name}}",
-        "step1Body": "Tasks, calendar, shopping and more for your household - whether you live alone, as a couple or as a family. All in one place.",
-        "step2Title": "Navigation & Modules",
-        "step2Body": "The bar at the bottom takes you straight to the most important areas. You will find all other modules under “More”.",
-        "step3Title": "Get started quickly",
-        "step3Body": "The + button in the bottom corner creates new entries anywhere. In Tasks, Shopping and Pantry, swipe items left or right for quick actions.",
-        "next": "Next",
-        "done": "Get started",
-        "skip": "Skip",
-        "step2BodyDesktop": "The sidebar on the left takes you to every module - from calendar and tasks to kitchen, documents and settings.",
-        "step3BodyDesktop": "The + button at the top right of each module's header creates new entries.",
-        "stepProgress": "Step {{current}} of {{total}}"
+        "step1Title": "ยินดีต้อนรับสู่ {{name}}",
+        "step1Body": "งาน ปฏิทิน รายการซื้อของ และอีกมากมายสำหรับบ้านของคุณ ไม่ว่าคุณจะอยู่คนเดียว อยู่เป็นคู่ หรืออยู่เป็นครอบครัว ทั้งหมดรวมอยู่ในที่เดียว",
+        "step2Title": "การนำทางและโมดูล",
+        "step2Body": "แถบด้านล่างจะพาคุณไปยังส่วนสำคัญที่สุดได้ทันที ส่วนโมดูลอื่นๆ ทั้งหมดอยู่ที่ “เพิ่มเติม”",
+        "step3Title": "เริ่มต้นใช้งานอย่างรวดเร็ว",
+        "step3Body": "ปุ่ม + ที่มุมล่างใช้สร้างรายการใหม่ได้ทุกที่ ในหน้างาน ซื้อของ และคลังอาหาร สามารถปัดรายการไปทางซ้ายหรือขวาเพื่อทำรายการด่วนได้",
+        "next": "ถัดไป",
+        "done": "เริ่มต้นใช้งาน",
+        "skip": "ข้าม",
+        "step2BodyDesktop": "แถบด้านข้างทางซ้ายจะพาคุณไปยังทุกโมดูล ตั้งแต่ปฏิทินและงาน ไปจนถึงครัว เอกสาร และการตั้งค่า",
+        "step3BodyDesktop": "ปุ่ม + ที่มุมขวาบนของส่วนหัวแต่ละโมดูลใช้สร้างรายการใหม่",
+        "stepProgress": "ขั้นตอนที่ {{current}} จาก {{total}}"
     },
     "offline": {
         "banner": "Offline - reconnecting…",
