@@ -74,6 +74,11 @@ globalThis.customElements = globalThis.customElements ?? { define() {}, get() {}
 // gesuchte id dort aus, waere der Stub kaputt und der Test rot.
 const { installMiniDom } = await import('./mini-dom.js');
 const miniDomAbraeumen = installMiniDom();
+// The comment thread of an event (#3799) draws with lit-html in `document`.
+Object.assign(globalThis.document, {
+  createDocumentFragment: () => litDocument.createDocumentFragment(),
+  importNode: (/** @type {any} */ node, /** @type {boolean} */ deep) => litDocument.importNode(node, deep),
+});
 
 const { setPermissions, clearPermissions } = await import('../public/permissions.ts');
 const { canEditTaskDefinition } = await import('../public/utils/task-fields.ts');
@@ -1218,10 +1223,12 @@ test('Kalender-Detailansicht: Löschen, Zurücksetzen und Bearbeiten fallen weg,
       aktionen: o.actions.map((/** @type {any} */ a) => a.id),
       bearbeiten: Boolean(o.edit),
       karte: o.sections.filter((/** @type {any} */ z) => [z?.action].flat().some((a) => a?.id === 'detail-open-map')).length,
+      // Reading shows the thread, writing adds the field (#3799).
+      kommentarfeld: o.sections.filter((/** @type {any} */ z) => z?.icon === 'message-square').map((/** @type {any} */ z) => Boolean(z.node.querySelector('textarea'))),
     };
   };
-  assert.deepEqual(await ansicht('read'), { aktionen: [], bearbeiten: false, karte: 1 }, '"In Karte öffnen" schreibt nichts und gehört auch einem Nur-lesen-Nutzer');
-  assert.deepEqual(await ansicht('write'), { aktionen: ['detail-delete', 'detail-ics-reset', 'detail-duplicate'], bearbeiten: true, karte: 1 });
+  assert.deepEqual(await ansicht('read'), { aktionen: [], bearbeiten: false, karte: 1, kommentarfeld: [false] }, '"In Karte öffnen" schreibt nichts und gehört auch einem Nur-lesen-Nutzer');
+  assert.deepEqual(await ansicht('write'), { aktionen: ['detail-delete', 'detail-ics-reset', 'detail-duplicate'], bearbeiten: true, karte: 1, kommentarfeld: [true] });
 });
 
 // -------------------------------------------------------------------------
@@ -3706,7 +3713,7 @@ test('Codex an #1485: ein Laborwert ohne Zahl laesst sich bearbeiten, ohne eine 
   assert.equal(bearbeitet.gesendet.length, 1, 'genau ein Schreibaufruf');
   assert.equal(bearbeitet.gesendet[0].method, 'patch');
   assert.equal(bearbeitet.gesendet[0].body.analyte, 'Befundtext Urin');
-  assert.equal(bearbeitet.gesendet[0].body.value_num, null, 'null bleibt null');
+  assert.equal(bearbeitet.gesendet[0].body.value_num ?? null, null, 'null bleibt null: das unberuehrte Feld geht nicht mit (#4085)');
 
   // Eine Eingabe, die keine Zahl ist, bleibt ein Fehler.
   const kaputt = await analytSpeichern(report, { editId: 5, felder: { '#res-analyte': 'X', '#res-value': 'abc' } });
@@ -6026,4 +6033,76 @@ test('ohne Datum bleibt es bei der Meldung uebers Datum - der Vorlauf kommt erst
   });
   assert.equal(error, 'tasks.reminderNeedsDueDate');
   assert.equal(fieldErrors.length, 0);
+});
+
+// -------------------------------------------------------------------------
+// #4101: a reader may end the own feed address, and nothing else on the row
+// -------------------------------------------------------------------------
+
+/**
+ * Draws one feed section of the settings with `level` on every module.
+ * @param {string} part @param {'read' | 'write'} level @param {Record<string, unknown> | null} data
+ * @param {(drawn: any) => unknown} fn
+ */
+async function withFeedSection(part, level, data, fn) {
+  const { stage, apiStub, installGlobals, settle, orCleanUp, PlainEvent } = await import('./overview-harness/stage.js');
+  const { FEEDS, render } = await import('../public/settings/pages/personal-feeds.ts');
+  /** @type {any} */
+  const s = stage();
+  /** @type {string[]} */
+  const sent = [];
+  /** @type {string[]} */
+  const asked = [];
+  let current = data;
+  const api = apiStub({ get: async (path) => (path === '/waste/types' ? { data: [{ id: 1, name: 'Bio', color: '#16A34A' }] } : { data: current }) });
+  const restoreHooks = installGlobals({
+    __apiStub: { ...api.stub, delete: async (/** @type {string} */ path) => { sent.push(path); current = null; return { data: null }; } },
+    __confirmModal: async (/** @type {string} */ _question, /** @type {{ detail: string }} */ { detail }) => { asked.push(detail); return true; },
+    Event: PlainEvent,
+  });
+  const restore = () => { clearPermissions(); restoreHooks(); s.restore(); };
+  await orCleanUp(restore, async () => {
+    const keys = ['calendar', 'inventory', 'health', 'schedule', 'waste', 'meals'];
+    setPermissions({ admin: false, modules: Object.fromEntries(keys.map((key) => [key, level])), widgets: {}, capabilities: {} });
+    s.doc.body.insertAdjacentHTML('beforeend', `<section data-part="${part}"></section>`);
+    const section = s.doc.querySelector('section');
+    await render(section);
+    await fn({ section, sent, asked, settle, path: /** @type {any} */ (FEEDS)[part].path, one: (/** @type {string} */ selector) => section.querySelector(selector) });
+  });
+  restore();
+}
+
+test('#4101: with read access a feed that is on can be ended; renewing it and its options are closed', async () => {
+  const { FEEDS } = await import('../public/settings/pages/personal-feeds.ts');
+  assert.equal(Object.keys(FEEDS).length, 7, 'every personal feed');
+  const data = { url: 'https://x.test/feed/x.ics', showAssignees: true, includeBirthdays: true, type_ids: null };
+  for (const part of Object.keys(FEEDS)) {
+    await withFeedSection(part, 'read', data, async ({ section, sent, asked, settle, path, one }) => {
+      const input = one('[data-feed-switch]');
+      assert.equal(input.disabled, false, `${part}: the switch ends the address`);
+      assert.ok(one('[data-feed-copy]'), `${part}: the address stays readable`);
+      assert.equal(one('[data-feed-regen]'), null, `${part}: a new link needs write access`);
+      const options = [...section.querySelectorAll('input[role="switch"]')].filter((el) => el !== input);
+      assert.equal(options.length, part === 'calendar' ? 2 : part === 'waste' ? 1 : 0, part);
+      for (const option of options) assert.equal(option.disabled, true, `${part}: an option is written with write access`);
+
+      input.checked = false;
+      input.dispatchEvent(new Event('change'));
+      await settle(20);
+      assert.deepEqual(sent, [path]);
+      assert.deepEqual(asked, ['settings.feedEndReaderConfirmDetail'], `${part}: the question promises no way back on`);
+      assert.equal(one('[data-feed-switch]').disabled, true, `${part}: off, and switching on needs write access`);
+      assert.equal(one('[data-feed-switch]').checked, false);
+    });
+    await withFeedSection(part, 'write', data, async ({ section, sent, asked, settle, one }) => {
+      assert.ok(one('[data-feed-regen]'), part);
+      assert.ok([...section.querySelectorAll('input[role="switch"]')].every((el) => !el.disabled), part);
+      one('[data-feed-switch]').checked = false;
+      one('[data-feed-switch]').dispatchEvent(new Event('change'));
+      await settle(20);
+      assert.equal(sent.length, 1, part);
+      assert.match(asked[0], /DisableConfirmDetail$/, `${part}: with write access the question names the new address`);
+    });
+    await withFeedSection(part, 'write', null, async ({ one }) => assert.equal(one('[data-feed-switch]').disabled, false, part));
+  }
 });

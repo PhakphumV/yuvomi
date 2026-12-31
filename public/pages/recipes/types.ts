@@ -17,6 +17,8 @@ export interface RecipeIngredient {
   name: string;
   quantity?: string | null;
   category?: string | null;
+  /** Heading of the group that starts with this ingredient (#2822); null elsewhere. */
+  group_title?: string | null;
   pantry_product_id?: number | null;
   pantry_product_name?: string | null;
   pantry_item_id?: number | null;
@@ -85,6 +87,7 @@ type RecipesSearch = ReturnType<typeof wirePageSearch>;
 export interface RecipesModuleState {
   _container: HTMLElement | null;
   _userId: number | null;
+  _userName: string | null;
   _stepperSeq: number;
   _search: RecipesSearch;
   _md: RecipesMasterDetail | null;

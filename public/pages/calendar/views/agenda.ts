@@ -16,7 +16,7 @@ import { readOnly } from '../constants.ts';
 import { addDays, getAgendaRange, localDate, localTime, newEventDate, timeToMinutes } from '../dates.ts';
 import { agendaSegmentKind } from '../filters-model.ts';
 import { navigateToWasteOccurrence, renderScheduleChip, renderWasteChip } from '../overlays.ts';
-import { dayGroup, dayGroupIsEmpty, eventForChip, renderTaskRow } from '../day-items.ts';
+import { dayGroup, dayGroupIsEmpty, eventForChip, holidayLabelHtml, holidayTitleText, renderTaskRow } from '../day-items.ts';
 import { openTaskFromCalendar } from '../data.ts';
 import { openEventModal } from '../event-form.ts';
 import { openEventDetail, renderAgendaEvent } from '../detail.ts';
@@ -62,9 +62,9 @@ export function dayGroupHtml({ date, events, tasks, holidays, schedule, waste }:
   const rows = dayRowsHtml(date, events, tasks);
   return `
     ${holidays.length ? `<div class="agenda-holidays">${holidays.map((h) => `
-      <div class="agenda-holiday" style="--holi-color:${esc(h.color)}">
+      <div class="agenda-holiday" style="--holi-color:${esc(h.color)}"${h.regions ? ` title="${esc(holidayTitleText(h))}"` : ''}>
         <span class="agenda-holiday__dot"></span>
-        <span>${esc(h.name)}</span>
+        ${holidayLabelHtml(h)}
       </div>`).join('')}</div>` : ''}
     ${schedule.length ? `<div class="agenda-holidays">${schedule.map((entry) => renderScheduleChip(entry, 'agenda-holiday')).join('')}</div>` : ''}
     ${waste.length ? `<div class="agenda-holidays">${waste.map((occ) => renderWasteChip(occ, { className: 'agenda-holiday', interactive: true })).join('')}</div>` : ''}
@@ -94,9 +94,23 @@ export function handleDayRowActivation(e: Event, { keyboard = false }: { keyboar
   if (keyboard) e.preventDefault();
   // In der Agenda entscheidet der Baustein: ab der Schwelle waehlt die Zeile
   // aus (Detailspalte), darunter oeffnet sie wie bisher (openNarrow).
+  finishAgendaDetail();
   if (calState._agendaMd && evEl.dataset.mdId) { calState._agendaMd.open(evEl.dataset.mdId, evEl); return; }
   const ev = eventForChip(evEl);
   if (ev) openEventDetail(ev, evEl);
+}
+
+/** An agenda whose detail column still waits for its frame (`staged`). */
+let pendingDetail: HTMLElement | null = null;
+
+/** Mounts the detail column that waits, at once: its frame has come, or a row was chosen. */
+export function finishAgendaDetail() {
+  const container = pendingDetail;
+  pendingDetail = null;
+  const empty = container?.querySelector<HTMLElement>('.calendar-agenda-split [data-md-empty]');
+  if (!container?.isConnected || !empty) return;
+  empty.hidden = false;
+  mountAgendaDetail(container);
 }
 
 /** Der Termin zu einer Auswahl-ID, bevorzugt das Vorkommen an diesem Tag. */
@@ -110,6 +124,7 @@ export function eventForAgendaMdId(mdId: string | null | undefined): CalendarEve
 
 /** Die Agenda wird verlassen (andere Ansicht): die Auswahl geht mit, ohne Geschichte. */
 export function dropAgendaSelection() {
+  pendingDetail = null;
   if (!calState._agendaMd) return;
   const md = calState._agendaMd;
   calState._agendaMd = null;
@@ -191,7 +206,7 @@ function agendaFillWanted() {
   return !new URLSearchParams(globalThis.location?.search ?? '').get('open');
 }
 
-export function renderAgendaView(container: HTMLElement) {
+export function renderAgendaView(container: HTMLElement, { staged = false }: { staged?: boolean } = {}) {
   const { from, to } = getAgendaRange(state.cursor!);
   const days = Array.from({ length: 31 }, (_, i) => addDays(from, i));
 
@@ -264,5 +279,8 @@ export function renderAgendaView(container: HTMLElement) {
     handleDayRowActivation(e, { keyboard: true });
   });
 
-  mountAgendaDetail(container);
+  pendingDetail = staged ? container : null;
+  if (!staged) { mountAgendaDetail(container); return; }
+  // "Pick an entry" would flash for a frame before the first entry is picked.
+  container.querySelector<HTMLElement>('[data-md-empty]')!.hidden = true;
 }
