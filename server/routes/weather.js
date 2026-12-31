@@ -113,6 +113,7 @@ export const OWM_LANG_BY_LOCALE = Object.freeze({
   'pt-BR': 'pt_br',
   ru: 'ru',
   sv: 'sv',
+  th: 'th',
   tr: 'tr',
   uk: 'uk',
   vi: 'vi',
