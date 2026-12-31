@@ -104,6 +104,7 @@ export const REGION_PRESETS: Record<string, RegionPreset> = {
   'uk-UA': { currency: 'UAH', date_format: 'dmy', time_format: '24h' },
   'ru-RU': { currency: 'RUB', date_format: 'dmy', time_format: '24h' },
   'be-BY': { currency: 'BYN', date_format: 'dmy', time_format: '24h' },
+  'th-TH': { currency: 'THB', date_format: 'dmy', time_format: '24h' },
   'tr-TR': { currency: 'TRY', date_format: 'dmy', time_format: '24h' },
   'zh-CN': { currency: 'CNY', date_format: 'ymd', time_format: '24h' },
   // Taiwan writes 2026/11/05 and counts in 12h (上午/下午) - both CLDR
